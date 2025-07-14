@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Clients</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/clients" class="active">Clients</a></li>
+            <li><a href="/about">À propos</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Gestion des Clients</h1>
+        </header>
+
+        <main>
+            <!-- Formulaire d'ajout de client -->
+            <section class="form-section">
+                <h2>Ajouter un nouveau client</h2>
+                <form id="clientForm">
+                    <div class="form-group">
+                        <label for="name">Nom complet *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email </label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Ajouter le client</button>
+                </form>
+            </section>
+
+            <!-- Messages de statut -->
+            <div id="message" class="message hidden"></div>
+
+            <!-- Liste des clients -->
+            <section class="clients-section">
+                <h2>Liste des clients</h2>
+                <div id="clientsContainer">
+                    <div class="loading">Chargement des clients...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Gestion des Clients. Développé avec Express.js</p>
+    </footer>
+
+    <script>
+        // Variables globales
+        let clients = [];
+
+        // Eléments DOM
+        const clientForm = document.getElementById('clientForm');
+        const messageDiv = document.getElementById('message');
+        const clientsContainer = document.getElementById('clientsContainer');
+
+        // Charger les clients au démarrage
+        document.addEventListener('DOMContentLoaded', () => {
+            loadClients();
+        });
+
+        // Gestion du formulaire
+        clientForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const clientData = {
+                name: formData.get('name'),
+                email: formData.get('email')
+            };
+
+            try {
+                const response = await fetch('/api/clients', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(clientData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage('Client ajouté avec succès', 'success');
+                    clientForm.reset();
+                    loadClients();
+                } else {
+                    showMessage(result.error || 'Erreur lors de l\'ajout du client', 'error');
+                }
+            } catch (error) {
+                showMessage('Erreur de connexion au serveur', 'error');
+                console.error('Erreur:', error);
+            }
+        });
+
+        // Charger la liste des clients
+        async function loadClients() {
+            try {
+                const response = await fetch('/api/clients');
+                
+                const result = await response.json();
+
+                if (result.success) {
+                    clients = result.data;
+                    displayClients();
+                } else {
+                    clientsContainer.innerHTML = '<div class="error">Erreur lors du chargement des clients</div>';
+                }
+            } catch (error) {
+                clientsContainer.innerHTML = '<div class="error">Erreur de connexion au serveur</div>';
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Afficher la liste des clients
+        function displayClients() {
+            if (clients.length === 0) {
+                clientsContainer.innerHTML = '<div class="no-clients">Aucun client enregistré</div>';
+                return;
+            }
+
+            const clientsHtml = clients.map(client =>`
+                <div class="client-card" data-id="${client.id}">
+                    <div class="client-info">
+                        <h3>${escapeHtml(client.name)}</h3>
+                        <p class="email">${escapeHtml(client.email)}</p>
+                    </div>
+                    <div class="client-actions">
+                        <button class="btn btn-danger" onclick="deleteClient(${client.id})">
+                            Supprimer
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            clientsContainer.innerHTML = clientsHtml;
+        }
+
+        // Supprimer un client
+        async function deleteClient(clientId) {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer ce client ?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/clients/${clientId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage('Client supprimé avec succès !', 'success');
+                    loadClients();
+                } else {
+                    showMessage(result.error || 'Erreur lors de la suppression du client', 'error');
+                }
+            } catch (error) {
+                showMessage('Erreur de connexion au serveur', 'error');
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Afficher un message de statut
+        function showMessage(message, type = 'info') {
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+            messageDiv.classList.remove('hidden');
+
+            // Masquer le message aprés 5 secondes
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Echapper les caractères HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

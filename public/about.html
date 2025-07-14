@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - Gestion des Clients</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/clients">Clients</a></li>
+            <li><a href="/about" class="active">À propos</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>À propos</h1>
+        </header>
+
+        <main>
+            <section class="about-section">
+                <h2>Objectif du projet</h2>
+                <p>
+                    Cette application a été développée comme un projet de démonstration pour créer une mini-application 
+                    de gestion de clients avec Node.js et Express.js. Elle répond aux besoins d'une petite entreprise 
+                    souhaitant gérer ses clients de manière simple et efficace.
+                </p>
+            </section>
+
+            <section class="features-section">
+                <h2>Fonctionnalités</h2>
+                <ul class="features-list">
+                    <li><strong>Interface web intuitive</strong> : Ajout, consultation et suppression de clients</li>
+                    <li><strong>API REST complète</strong> : Endpoints JSON pour intégration avec d'autres systèmes</li>
+                    <li><strong>Validation des données</strong> : Contrôle de l'intégrité des informations saisies</li>
+                    <li><strong>Gestion d'erreurs</strong> : Messages d'erreur clairs et codes HTTP appropriés</li>
+                    <li><strong>Stockage en mémoire</strong> : Données maintenues pendant la session du serveur</li>
+                </ul>
+            </section>
+
+            <section class="tech-section">
+                <h2>Technologies utilisées</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>Backend</h3>
+                        <ul>
+                            <li>Node.js</li>
+                            <li>Express.js</li>
+                            <li>JavaScript ES6+</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript (Vanilla)</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <h3>API</h3>
+                        <ul>
+                            <li>REST</li>
+                            <li>JSON</li>
+                            <li>HTTP Methods</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="api-section">
+                <h2>Documentation API</h2>
+                <div class="api-docs">
+                    <div class="endpoint-doc">
+                        <h3>GET /api/clients</h3>
+                        <p><strong>Description :</strong> Récupère la liste complète des clients</p>
+                        <p><strong>Réponse :</strong> JSON avec la liste des clients</p>
+                        <div class="code-example">
+                            <pre>curl http://localhost:3000/api/clients</pre>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-doc">
+                        <h3>POST /api/clients</h3>
+                        <p><strong>Description :</strong> Ajoute un nouveau client</strong></p>
+                        <><strong>Données requises :</strong> name (string), email (string)</p>
+                        <div class="code-example">
+                            <pre>curl -X POST -H "Content-Type: application/json" \
+                                -d '{"name":"Jean Dupont","email":"djean@gmail.com"}' \
+                                http://localhost:3000/api/clients</pre>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-doc">
+                        <h3>DELETE /api/clients/:id</h3>
+                        <p><strong>Description :</strong> Supprime un client par son ID</p>
+                        <p><strong>Paramètre :</strong> id (number) - Identifiant du client</p>
+                        <div class="code-example">
+                            <pre>curl -X DELETE http://localhost:3000/api/clients/1</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-section">
+                <h2>Contact</h2>
+                <p>
+                    Ce projet a été développé dans le cadre d'un exercice de programmation. 
+                    Pour toute question ou suggestion d'amélioration, n'hésitez pas à contribuer au projet.
+                </p>
+                <div class="project-info">
+                    <p><strong>Version :</strong> 1.0.0</p>
+                    <p><strong>Licence :</strong> MIT</p>
+                    <p><strong>Développé avec :</strong> Express.js & Node.js</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Gestion des Clients. Développé avec Express.js</p>
+    </footer>
+</body>
+</html>

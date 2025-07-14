@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des clients</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/" class="active">Accueil</a></li>
+            <li><a href="/clients">Clients</a></li>
+            <li><a href="/about">À propos</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Gestion des Clients</h1>
+            <p class="subtitle">Application de gestion simple et efficace</p>
+        </header>
+
+        <main>
+            <div class="hero">
+                <h2>Bienvenue dans votre système de gestion des clients</h2>
+                <p>Cette application vous permet de gérer facilement vos clients et leurs informations.</p>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>Gestion Simple</h3>
+                        <p>Ajoutez, consultez et supprimez vos clients en quelques clics.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>API REST</h3>
+                        <p>Intégrez facilement avec d'autres systèmes via notre API JSON</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Rapide et Léger</h3>
+                        <p>Interface réactive construite avec Express.js</p>
+                    </div>
+                </div>
+
+                <div class="cta">
+                    <a href="/clients" class="btn btn-primary">Commencer à gérer vos clients</a>
+                </div>
+            </div>
+
+            <div class="api-info">
+                <h3>Endpoints API disponibles</h3>
+                <div class="endpoints">
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="url">/api/clients</span>
+                        <span class="description">Récupère tous les clients</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="url">/api/clients</span>
+                        <span class="description">Ajoute un nouveau client</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method delete">DELETE</span>
+                        <span class="url">/api/clients/:id</span>
+                        <span class="description">Supprime un client</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Gestion des clients. Développé avec Express.js</p>
+    </footer>
+</body>
+</html>
